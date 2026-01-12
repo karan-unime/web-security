@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blog</title>
+  <style>
+    .blog-box {
+      width: 600px;
+      border: 2px solid #000;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Blog Page</h2>
+
+<div class="blog-box">
+
+  <h3> Web Security Basics</h3>
+
+  <p>
+    Web security protects applications from attacks like SQL Injection,
+    Cross-Site Scripting (XSS), and Cross-Site Request Forgery (CSRF).
+  </p>
+
+  <p>
+    This blog demonstrates how user-generated content can introduce
+    serious security vulnerabilities if not handled correctly.
+  </p>
+
+  <hr>
+
+  <h4>Reviews</h4>
+  <ul>
+    {% for c in comments %}
+
+          # VULNERABLE VERSION (XSS ATTACK)
+          <!-- <li><b>{{ c[0] }}</b>: {{ c[1] | safe }}</li>  -->
+
+          # SECURE VERSION (XSS ATTACK)
+          <li><b>{{ c[0] }}</b>: {{ c[1] }}</li> 
+
+    {% endfor %}
+   </ul>
+
+  <hr>
+
+  <h4>Add your review</h4>
+  <form method="POST">
+    <input name="content" style="width:95%">
+    <br><br>
+    <button type="submit">Post</button>
+  </form>
+
+</div>
+
+<br>
+<a href="/dashboard">Back</a>
+
+</body>
+</html>

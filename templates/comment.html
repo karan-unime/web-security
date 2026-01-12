@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Post Comment</h2>
+
+  <form method="POST">
+    <input name="content">
+    <button type="submit">Post</button>
+  </form>
+
+  <h3>Comments</h3>
+  <ul>
+    {% for c in comments %}
+      #Vulnarable
+      <li><b>{{ c[0] }}</b>: {{ c[1] | safe }}</li>
+      #Safe
+      # <li><b>{{ c[0] }}</b>:{{ c[1] }}
+</li>
+
+    {% endfor %}
+  </ul>
+
+  <a href="/dashboard">Back</a>
+</body>
+</html>
